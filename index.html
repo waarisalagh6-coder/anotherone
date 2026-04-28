@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voice & Verse – Crime Chronicle</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:wght@300;400;600&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f4f0e8;
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: #1a1a1a;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      background: #0d0d0d;
+      color: #f4f0e8;
+      text-align: center;
+      padding: 18px 20px 12px;
+      border-bottom: 4px solid #b5933a;
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: #aaa;
+      max-width: 1100px;
+      margin: 0 auto 8px;
+    }
+    .masthead h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 88px);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: 1;
+      color: #f4f0e8;
+    }
+    .masthead .tagline {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: #b5933a;
+      margin-top: 6px;
+    }
+    .nav-strip {
+      background: #b5933a;
+      text-align: center;
+      padding: 6px 10px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #0d0d0d;
+      font-weight: 600;
+    }
+    .nav-strip span { margin: 0 14px; }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+
+    /* ── EDITION BANNER ── */
+    .edition-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid #0d0d0d;
+      border-bottom: 1px solid #0d0d0d;
+      padding: 5px 0;
+      margin-bottom: 22px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11.5px;
+      letter-spacing: .07em;
+    }
+
+    /* ── HEADLINE GRID ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1px 300px;
+      gap: 0 24px;
+      margin-bottom: 28px;
+    }
+    .divider-v {
+      background: #0d0d0d;
+      width: 1px;
+    }
+
+    /* Main story */
+    .main-story .kicker {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #b5933a;
+      margin-bottom: 6px;
+    }
+    .main-story h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    .main-story .byline {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 14px;
+      letter-spacing: .04em;
+    }
+    .main-story p {
+      font-size: 15.5px;
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+    .main-story p + p::first-letter {
+      /* drop cap only on opener */
+    }
+    .main-story p:first-of-type::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 4em;
+      float: left;
+      line-height: .82;
+      margin: 4px 6px 0 0;
+      font-weight: 700;
+      color: #0d0d0d;
+    }
+    .pull-quote {
+      border-left: 4px solid #b5933a;
+      margin: 18px 0;
+      padding: 10px 16px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    /* Sidebar */
+    .sidebar .sidebar-story {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #c9bfa8;
+    }
+    .sidebar .sidebar-story:last-child { border-bottom: none; }
+    .sidebar .kicker {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #b5933a;
+      margin-bottom: 4px;
+    }
+    .sidebar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .sidebar p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #333;
+    }
+
+    /* ── RULE ── */
+    hr.section-rule {
+      border: none;
+      border-top: 2px solid #0d0d0d;
+      margin: 24px 0 20px;
+    }
+
+    /* ── SECONDARY STORIES ROW ── */
+    .secondary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .sec-story .kicker {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #b5933a;
+      margin-bottom: 4px;
+    }
+    .sec-story h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .sec-story .byline {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10.5px;
+      color: #777;
+      margin-bottom: 8px;
+    }
+    .sec-story p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: #222;
+    }
+    .sec-story + .sec-story {
+      border-left: 1px solid #c9bfa8;
+      padding-left: 24px;
+    }
+
+    /* ── OPINION BOX ── */
+    .opinion-box {
+      background: #0d0d0d;
+      color: #f4f0e8;
+      padding: 22px 28px;
+      margin-bottom: 28px;
+    }
+    .opinion-box .label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: #b5933a;
+      margin-bottom: 8px;
+    }
+    .opinion-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .opinion-box p {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: #ddd;
+    }
+    .opinion-box .author {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      color: #b5933a;
+      margin-top: 14px;
+      letter-spacing: .06em;
+    }
+
+    /* ── STATISTICS BAND ── */
+    .stats-band {
+      background: #b5933a;
+      display: flex;
+      justify-content: space-around;
+      padding: 18px 10px;
+      margin-bottom: 28px;
+    }
+    .stat-item { text-align: center; }
+    .stat-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #0d0d0d;
+      display: block;
+    }
+    .stat-item .desc {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #0d0d0d;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0d0d;
+      color: #888;
+      text-align: center;
+      padding: 16px 20px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      letter-spacing: .06em;
+      border-top: 3px solid #b5933a;
+    }
+    footer strong { color: #f4f0e8; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; }
+      .divider-v { display: none; }
+      .secondary-row { grid-template-columns: 1fr; }
+      .sec-story + .sec-story { border-left: none; padding-left: 0; border-top: 1px solid #c9bfa8; padding-top: 20px; }
+      .stats-band { flex-wrap: wrap; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-top">
+    <span>VOLUME XII &nbsp;|&nbsp; ISSUE 48</span>
+    <span>FRIDAY, FEBRUARY 27, 2026</span>
+    <span>PRICE: ₹8.00</span>
+  </div>
+  <h1>Voice &amp; Verse</h1>
+  <p class="tagline">Reporting the Truth &nbsp;·&nbsp; Serving Justice &nbsp;·&nbsp; Giving Voice to the Voiceless</p>
+</div>
+<div class="nav-strip">
+  <span>Crime</span>
+  <span>Investigation</span>
+  <span>Justice</span>
+  <span>Opinion</span>
+  <span>Society</span>
+  <span>Law &amp; Policy</span>
+</div>
+
+<div class="wrapper">
+
+  <!-- EDITION BAR -->
+  <div class="edition-bar">
+    <span>CRIME &amp; JUSTICE EDITION</span>
+    <span>★ SPECIAL INVESTIGATIVE REPORT ★</span>
+    <span>FRIDAY, FEBRUARY 27, 2026</span>
+  </div>
+
+  <!-- HERO GRID -->
+  <div class="hero">
+    <!-- MAIN STORY -->
+    <div class="main-story">
+      <div class="kicker">Breaking Investigation</div>
+      <h2>The Disappearing Children of Sector 9: A City's Silent Emergency</h2>
+      <div class="byline">By Meera Nair &nbsp;|&nbsp; Senior Crime Correspondent &nbsp;·&nbsp; Feb 27, 2026</div>
+      <p>Over the past eighteen months, fourteen children between the ages of seven and thirteen have vanished from the low-income neighbourhood of Sector 9 in this city. Local police had classified each case as a "runaway" incident — a determination that families, activists, and now a growing body of evidence emphatically dispute. A joint investigation by Voice &amp; Verse and the non-profit Missing Voices Foundation has revealed a deeply troubling pattern that authorities can no longer afford to ignore.</p>
+      <p>Witnesses across three localities describe a white unmarked vehicle circling school gates in the weeks preceding each disappearance. At least four children have been recovered in distant states, several bearing signs of prolonged confinement and trauma. Two remain missing to this day. Investigators working the case off the record have told this newspaper that they believe an organised network, not isolated incidents, is responsible.</p>
+      <div class="pull-quote">"They kept saying Riya ran away. She was nine years old. She didn't even know the name of the next street." — Sunita Devi, mother</div>
+      <p>The state Child Welfare Committee has now ordered a review of all fourteen cases. Meanwhile, community members have formed overnight watch groups, and child safety NGOs are pressing for dedicated task forces with real investigative authority — not merely the administrative reassignments that have characterised the official response so far.</p>
+    </div>
+
+    <div class="divider-v"></div>
+
+    <!-- SIDEBAR STORIES -->
+    <div class="sidebar">
+      <div class="sidebar-story">
+        <div class="kicker">Homicide</div>
+        <h3>Cold Case Cracked: DNA Links Suspect to 2019 Riverside Murder</h3>
+        <p>Forensic advances allowed investigators to match genetic material collected at the 2019 crime scene to a suspect currently serving time for an unrelated offence. Prosecutors expect charges within a fortnight.</p>
+      </div>
+      <div class="sidebar-story">
+        <div class="kicker">Ransom Kidnapping</div>
+        <h3>Textile Merchant Freed After 72-Hour Ordeal; Three Arrested</h3>
+        <p>A 58-year-old businessman was rescued from an industrial shed on the city's outskirts Thursday, unharmed. Police say the kidnappers demanded ₹2 crore via cryptocurrency — a first in the district.</p>
+      </div>
+      <div class="sidebar-story">
+        <div class="kicker">Child Safety</div>
+        <h3>Government Launches Emergency Amber Alert System Across Six States</h3>
+        <p>Following sustained advocacy from child-rights groups, the Ministry of Home Affairs has activated a real-time alert network that broadcasts missing-child notices to all registered mobile devices within a 100-km radius.</p>
+      </div>
+    </div>
+  </div><!-- /hero -->
+
+  <hr class="section-rule"/>
+
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="stat-item">
+      <span class="num">1,27,450</span>
+      <span class="desc">Missing persons reported in 2025</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">39%</span>
+      <span class="desc">Cases involving minors</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">62%</span>
+      <span class="desc">Recovery rate (all ages)</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">18%</span>
+      <span class="desc">Organised trafficking suspected</span>
+    </div>
+  </div>
+
+  <!-- SECONDARY ROW -->
+  <div class="secondary-row">
+    <div class="sec-story">
+      <div class="kicker">Homicide Trial</div>
+      <h3>Prosecution Rests in the Haryana Double-Murder Case</h3>
+      <div class="byline">By Arjun Kapoor &nbsp;|&nbsp; Courts Reporter</div>
+      <p>The prosecution presented its final witness Thursday in the high-profile trial of two men accused of murdering a young couple in Hisar in 2023. Forensic evidence, CCTV footage, and a detailed digital trail form the backbone of the state's case, which defence lawyers have vowed to dismantle when cross-examination resumes Monday.</p>
+    </div>
+    <div class="sec-story">
+      <div class="kicker">Investigative Feature</div>
+      <h3>Inside India's Human Trafficking Routes: How Children Are Moved Across Borders</h3>
+      <div class="byline">By Priya Subramaniam &nbsp;|&nbsp; Investigative Desk</div>
+      <p>A six-month investigation has mapped the corridors used by trafficking networks to move victims from border states into urban centres and, in some cases, across international lines. Rescue workers say weak inter-state coordination and under-resourced shelters continue to leave survivors without adequate support once freed.</p>
+    </div>
+    <div class="sec-story">
+      <div class="kicker">Law &amp; Policy</div>
+      <h3>Supreme Court Directs States to Establish Anti-Kidnapping Task Forces Within 90 Days</h3>
+      <div class="byline">By Rahul Menon &nbsp;|&nbsp; Legal Correspondent</div>
+      <p>A bench of three judges issued a stern directive this week, citing "systemic failure" in how kidnapping cases involving children are investigated and prosecuted. The order mandates dedicated units, centralised databases, and mandatory reporting timelines — and calls for compliance affidavits within three months.</p>
+    </div>
+  </div>
+
+  <!-- OPINION BOX -->
+  <div class="opinion-box">
+    <div class="label">Opinion &nbsp;|&nbsp; Editorial</div>
+    <h3>The Audacity of Silence: Why Our Institutions Must Stop Looking Away</h3>
+    <p>Every child who disappears into the void of bureaucratic indifference is not merely a statistic — they are an indictment of a system that has chosen comfort over accountability. The families of Sector 9 did not ask for protests or op-eds. They asked for a police report to be filed, for a vehicle number to be traced, for someone in authority to believe them. They were denied each small mercy in turn. If we cannot protect the most vulnerable among us, no amount of policy language, task force branding, or ministerial press releases will restore the trust that has been irreparably fractured. The time for audits is over. The time for arrests, accountability, and honest reckoning is now.</p>
+    <div class="author">— The Editors, Voice &amp; Verse</div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<footer>
+  <strong>Voice &amp; Verse</strong> &nbsp;·&nbsp; Published by Verse Media Group Pvt. Ltd. &nbsp;·&nbsp; Reg. No. RNI/2014/58432
+  &nbsp;·&nbsp; Letters to the Editor: letters@voiceandverse.in &nbsp;·&nbsp; Helpline for missing persons: <strong>1094</strong>
+</footer>
+
+</body>
+</html>
